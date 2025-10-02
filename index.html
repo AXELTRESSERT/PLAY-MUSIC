@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web DDoS VVIP by Clone v1.0</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0f0f0f;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        .menu-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .menu-btn {
+            padding: 10px 20px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .dashboard {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .result-box {
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid #ff0000;
+            color: #ccc;
+        }
+
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: rgba(255, 0, 0, 0.9);
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+            animation: fadeInOut 3s forwards;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(-20px); }
+            10% { opacity: 1; transform: translateY(0); }
+            90% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-button {
+            padding: 12px;
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .file-input-button:hover {
+            background: rgba(60, 60, 60, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <video id="background-video" autoplay loop muted>
+        <source src="https://files.catbox.moe/ii43pg.mp4" type="video/mp4">
+        Browser Anda tidak mendukung video.
+    </video>
+
+    <div class="alert" id="alert"></div>
+
+    <div class="container">
+        <header>
+            <h1>Welcome to Web DDoS VVIP by Clone v1.0</h1>
+            <p class="subtitle">Advanced DDoS Attack Tool</p>
+        </header>
+
+        <div class="menu-bar">
+            <button class="menu-btn" onclick="showDashboard('main')">DASHBOARD UTAMA</button>
+            <button class="menu-btn" onclick="showDashboard('fun')">PANEL MENU</button>
+            <button class="menu-btn" onclick="showDashboard('tourl')">TOURL MENU</button>
+            <button class="menu-btn" onclick="showDashboard('bug')">MENU BUG</button>
+            <button class="menu-btn" id="play-music-btn" onclick="toggleMusic()">PLAY MUSIC</button>
+        </div>
+
+       
+        <div id="main-dashboard" class="dashboard">
+            <h2>DDoS Attack Panel</h2>
+            <div class="form-group">
+                <label for="target-url">Target URL:</label>
+                <input type="text" id="target-url" placeholder="Masukkan target URL">
+            </div>
+            <div class="form-group">
+                <label for="target-port">Target Port:</label>
+                <input type="number" id="target-port" placeholder="Masukkan target port">
+            </div>
+            <div class="form-group">
+                <label for="input-key">Input Key:</label>
+                <input type="text" id="input-key" placeholder="Masukkan kunci akses">
+            </div>
+            <div class="form-group">
+                <label for="attack-type">Type Attack:</label>
+                <select id="attack-type">
+                    <option value="http×byypas">HTTP×BYPASS</option>
+                    <option value="flood">FLOOD</option>
+                    <option value="udp">UDP</option>
+                    <option value="icmp">ICMP</option>
+                    <option value="layer7">LAYER7</option>
+                    <option value="layer4">LAYER4</option>
+                    <option value="http×flood">HTTP×FLOOD</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="use-bypass">Use Bypass:</label>
+                <select id="use-bypass">
+                    <option value="yes">YES</option>
+                    <option value="no">NO</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="time">Time (detik):</label>
+                <input type="number" id="time" placeholder="Contoh: 60">
+            </div>
+            <button id="send-ddos" onclick="sendDDoS()">KIRIM DDOS</button>
+        </div>
+
+        <!-- Fun Menu Dashboard -->
+        <div id="fun-dashboard" class="dashboard hidden">
+            <h2>WELCOME TO FUN MENU</h2>
+            <div class="form-group">
+                <label for="panel-name">Nama Panel:</label>
+                <input type="text" id="panel-name" placeholder="Masukkan nama panel">
+            </div>
+            <div class="form-group">
+                <label for="panel-password">Password Panel:</label>
+                <input type="password" id="panel-password" placeholder="Masukkan password panel">
+            </div>
+            <div class="form-group">
+                <label for="panel-domain">Domain Panel:</label>
+                <input type="text" id="panel-domain" placeholder="https://vinntyz.centzzcloud.my.id" readonly>
+            </div>
+            <div class="form-group">
+                <label for="panel-option">Pilih Opsi:</label>
+                <select id="panel-option">
+                    <option value="1gb">1GB</option>
+                    <option value="2gb">2GB</option>
+                    <option value="3gb">3GB</option>
+                    <option value="4gb">4GB</option>
+                    <option value="5gb">5GB</option>
+                    <option value="6gb">6GB</option>
+                    <option value="7gb">7GB</option>
+                    <option value="8gb">8GB</option>
+                    <option value="9gb">9GB</option>
+                    <option value="10gb">10GB</option>
+                    <option value="unlimited">UNLIMITED</option>
+                    <option value="admin">ADMIN PANEL</option>
+                </select>
+            </div>
+            <button onclick="createPanel()">CREATE PANEL</button>
+            <button onclick="showDashboard('main')">BACK</button>
+        </div>
+
+       
+        <div id="tourl-dashboard" class="dashboard hidden">
+            <h2>WELCOME TO TOURL MENU</h2>
+            <div class="form-group">
+                <label>Pilih Foto:</label>
+                <div class="file-input-wrapper">
+                    <div class="file-input-button">Pilih File</div>
+                    <input type="file" id="photo-input" accept="image/*">
+                </div>
+            </div>
+            <button onclick="uploadPhoto()">TOURL</button>
+            <button onclick="showDashboard('main')">BACK</button>
+            
+            <div class="result-box" id="tourl-result" style="display: none;">
+                <h3>HASIL TOURL</h3>
+                <p>Hasil foto: <span id="tourl-link"></span></p>
+            </div>
+        </div>
+
+   
+        <div id="bug-dashboard" class="dashboard hidden">
+            <h2>WELCOME TO BUG MENU</h2>
+            <div class="form-group">
+                <label for="target-number">Nomor Target:</label>
+                <input type="text" id="target-number" placeholder="628×××">
+            </div>
+            <div class="form-group">
+                <label for="bug-type">Type Bug:</label>
+                <select id="bug-type">
+                    <option value="Ghost×Crash">Ghost×Crash</option>
+                    <option value="Force-andro">Force-andro</option>
+                    <option value="Crash Invisible">Crash Invisible</option>
+                    <option value="Delay BUGS">Delay BUGS</option>
+                    <option value="Spam-call">Spam-call</option>
+                    <option value="Crash Call">Crash Call</option>
+                </select>
+            </div>
+            <button onclick="sendBug()">KIRIM BUG</button>
+            <button onclick="showDashboard('main')">BACK</button>
+        </div>
+
+        <footer>
+            <p>© Tools DDoS by Clone</p>
+        </footer>
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="https://files.catbox.moe/bgurm2.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        
+        let isMusicPlaying = false;
+        const music = document.getElementById('background-music');
+        const playMusicBtn = document.getElementById('play-music-btn');
+        const alertBox = document.getElementById('alert');
+
+        
+        function showAlert(message) {
+            alertBox.textContent = message;
+            alertBox.classList.add('show');
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 3000);
+        }
+
+        
+        function showDashboard(dashboard) {
+            document.getElementById('main-dashboard').classList.add('hidden');
+            document.getElementById('fun-dashboard').classList.add('hidden');
+            document.getElementById('tourl-dashboard').classList.add('hidden');
+            document.getElementById('bug-dashboard').classList.add('hidden');
+            
+            document.getElementById(`${dashboard}-dashboard`).classList.remove('hidden');
+        }
+
+ 
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                music.pause();
+                playMusicBtn.textContent = 'PLAY MUSIC';
+                isMusicPlaying = false;
+            } else {
+                music.play();
+                playMusicBtn.textContent = 'STOP MUSIC';
+                isMusicPlaying = true;
+            }
+        }
+
+     
+        function sendDDoS() {
+            const targetUrl = document.getElementById('target-url').value;
+            const targetPort = document.getElementById('target-port').value;
+            const inputKey = document.getElementById('input-key').value;
+            const attackType = document.getElementById('attack-type').value;
+            const useBypass = document.getElementById('use-bypass').value;
+            const time = document.getElementById('time').value;
+
+            
+            if (inputKey !== "7189") {
+                showAlert("Kunci tidak valid! Serangan tidak dapat dikirim.");
+                return;
+            }
+
+           
+            if (!targetUrl || !targetPort || !time) {
+                showAlert("Harap isi semua field yang diperlukan!");
+                return;
+            }
+
+            showAlert(`Mengirim DDoS ke ${targetUrl} dengan serangan ${attackType}`);
+
+            
+            setTimeout(() => {
+                showAlert(`Sukses mengirim DDoS to ${targetUrl}`);
+            }, time * 1000);
+        }
+
+        
+        function createPanel() {
+            const panelName = document.getElementById('panel-name').value;
+            const panelPassword = document.getElementById('panel-password').value;
+
+            if (!panelName || !panelPassword) {
+                showAlert("Harap isi nama dan password panel!");
+                return;
+            }
+
+            showAlert("Sukses create panel");
+
+            
+            document.getElementById('panel-name').value = '';
+            document.getElementById('panel-password').value = '';
+        }
+
+     
+        function uploadPhoto() {
+            const fileInput = document.getElementById('photo-input');
+            
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showAlert("Harap pilih foto terlebih dahulu!");
+                return;
+            }
+
+            showAlert("Mengunggah foto...");
+
+            
+            setTimeout(() => {
+                
+                const urldomain = "https://catbox.moe/user/" + Math.random().toString(36).substring(2, 15) + ".jpg";
+                document.getElementById('tourl-link').textContent = fakeUrl;
+                document.getElementById('tourl-result').style.display = 'block';
+                showAlert("Ini hasil tourlnya bang");
+            }, 2000);
+        }
+
+    
+        function sendBug() {
+            const targetNumber = document.getElementById('target-number').value;
+            const bugType = document.getElementById('bug-type').value;
+
+            if (!targetNumber) {
+                showAlert("Harap masukkan nomor target!");
+                return;
+            }
+
+            showAlert("Proses mengirim bug");
+
+         
+            setTimeout(() => {
+                showAlert("Sukses mengirim bug");
+            }, 45000); 
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            showDashboard('main');
+        });
+    </script>
+</body>
+</html>
